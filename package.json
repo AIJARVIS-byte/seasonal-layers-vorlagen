@@ -27,7 +27,9 @@
       ],
       "category": "public.app-category.graphics-design",
       "identity": null,
-      "artifactName": "Seasonal-Layers-Mac-${arch}.${ext}"
+      "artifactName": "Seasonal-Layers-Mac-${arch}.${ext}",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
     },
     "win": {
       "target": [
@@ -41,6 +43,7 @@
       ],
       "category": "Graphics",
       "artifactName": "Seasonal-Layers-Linux.${ext}"
-    }
+    },
+    "afterPack": "adhoc-sign.js"
   }
 }
