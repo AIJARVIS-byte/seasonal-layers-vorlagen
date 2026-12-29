@@ -1,0 +1,40 @@
+name: Apps bauen
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npx electron-builder --mac --x64 --arm64 --publish never
+        if: matrix.os == 'macos-latest'
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - run: npx electron-builder --win --publish never
+        if: matrix.os == 'windows-latest'
+      - run: npx electron-builder --linux --publish never
+        if: matrix.os == 'ubuntu-latest'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.os }}
+          path: |
+            dist/*.dmg
+            dist/*.exe
+            dist/*.AppImage
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 && gh release upload "$TAG" out/* --clobber --repo "$GITHUB_REPOSITORY" || gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "Seasonal Layers App" --notes "Mac, Windows und Linux."
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', TAG: '${{ github.ref_name }}' }

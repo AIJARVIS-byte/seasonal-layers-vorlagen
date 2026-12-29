@@ -1,0 +1,71 @@
+{
+  "name": "seasonal-layers",
+  "productName": "Seasonal Layers",
+  "version": "1.0.0",
+  "description": "Alle Seasonal-Layers-Vorlagen an einem Ort",
+  "main": "main.js",
+  "author": "Seasonal Layers",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "de.seasonallayers.vorlagen",
+    "productName": "Seasonal Layers",
+    "files": [
+      "main.js",
+      "docs/**/*"
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.graphics-design",
+      "identity": null,
+      "artifactName": "Seasonal-Layers-Mac-${arch}.${ext}",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "Seasonal-Layers-Windows.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Graphics",
+      "artifactName": "Seasonal-Layers-Linux.${ext}"
+    },
+    "afterPack": "adhoc-sign.js",
+    "dmg": {
+      "background": "build/background.png",
+      "window": {
+        "width": 660,
+        "height": 400
+      },
+      "iconSize": 96,
+      "contents": [
+        {
+          "x": 180,
+          "y": 190,
+          "type": "file"
+        },
+        {
+          "x": 480,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "title": "Seasonal Layers"
+    }
+  }
+}
