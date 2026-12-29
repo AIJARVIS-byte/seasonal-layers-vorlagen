@@ -44,6 +44,28 @@
       "category": "Graphics",
       "artifactName": "Seasonal-Layers-Linux.${ext}"
     },
-    "afterPack": "adhoc-sign.js"
+    "afterPack": "adhoc-sign.js",
+    "dmg": {
+      "background": "build/background.png",
+      "window": {
+        "width": 660,
+        "height": 400
+      },
+      "iconSize": 96,
+      "contents": [
+        {
+          "x": 180,
+          "y": 190,
+          "type": "file"
+        },
+        {
+          "x": 480,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "title": "Seasonal Layers"
+    }
   }
 }
