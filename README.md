@@ -2,11 +2,8 @@
 
 Alle Vorlagen für den 3D-Druck an einem Ort. Gratis laden, STL für jeden Drucker, 3MF für Bambu Studio.
 
-**Als App laden:** auf der Seite [Releases](../../releases/latest) die Datei für Mac oder Windows wählen.
+**Webseite:** https://aijarvis-byte.github.io/seasonal-layers-vorlagen/
 
-- **Mac:** `.dmg` öffnen, App in „Programme“ ziehen. Beim ersten Start Rechtsklick auf die App, „Öffnen“, dann noch einmal „Öffnen“. Sagt der Mac „beschädigt“: Terminal öffnen, `xattr -cr /Applications/Seasonal\ Layers.app` eingeben, Enter, dann normal öffnen.
-- **Windows:** `Seasonal-Layers-Windows.exe` starten. Erscheint „Der Computer wurde geschützt“: „Weitere Informationen“, dann „Trotzdem ausführen“.
-
-- **Linux:** `Seasonal-Layers-Linux.AppImage` laden, ausführbar machen (`chmod +x`) und starten.
+Die Seite lässt sich als App installieren (iPhone: Teilen, „Zum Home-Bildschirm“; Android: Menü, „App installieren“; Mac/Windows: Installieren-Symbol in der Adresszeile). Danach geht sie auch ohne Internet.
 
 Instagram: @seasonal_layers

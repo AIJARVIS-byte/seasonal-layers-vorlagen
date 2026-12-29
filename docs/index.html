@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seasonal Layers – Alle Vorlagen</title>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d241b"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seasonal Layers – Alle Vorlagen</title>
 <style>
 :root{--bg:#0d241b;--card:#15382a;--card2:#1a4333;--gold:#e9c46a;--txt:#f4efe3;--mut:#a9bfb2}
 *{box-sizing:border-box}
@@ -43,18 +43,20 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px 110px
 <div class="hero"><div class="logo">SL</div><h1>Seasonal Layers</h1><p class="sub">Alle Vorlagen an einem Ort. Gratis laden, drucken, fertig. STL für jeden Drucker, 3MF für Bambu Studio.</p>
 </div>
 <div class="tabs" id="t"></div><div class="grid" id="g"></div>
-<div class="app" id="appinfo"><h2>Als App installieren</h2>
-<p>Lade die App einmal und du hast alle Vorlagen auch ohne Internet.</p>
-<p><a href="https://github.com/AIJARVIS-byte/seasonal-layers-vorlagen/releases/latest" target="_blank" rel="noopener">Zur Download-Seite für Mac, Windows und Linux</a></p>
-<ol><li><b>Mac:</b> Datei „Seasonal-Layers-Mac…dmg“ öffnen, die App in „Programme“ ziehen. Beim ersten Start: Rechtsklick auf die App, „Öffnen“, noch einmal „Öffnen“. Sagt der Mac „beschädigt“: Terminal öffnen, <code>xattr -cr /Applications/Seasonal\ Layers.app</code> eingeben und Enter drücken, dann die App normal öffnen.</li>
-<li><b>Windows:</b> „Seasonal-Layers-Windows.exe“ starten. Falls „Der Computer wurde geschützt“ erscheint: „Weitere Informationen“, dann „Trotzdem ausführen“.</li>
-<li><b>Linux:</b> „Seasonal-Layers-Linux.AppImage“ laden, Rechtsklick, Eigenschaften, „Ausführbar“ anhaken, doppelklicken (oder im Terminal: chmod +x Datei und starten).</li></ol></div>
+<div class="app" id="appinfo"><h2>Als App auf dem Gerät installieren</h2>
+<p>Gratis, ohne Store, ohne Download-Warnung. Danach hast du ein eigenes Symbol und alle Vorlagen auch ohne Internet.</p>
+<p><button id="inst" style="display:none;border:0;border-radius:999px;background:var(--gold);color:#16301f;font:700 15px inherit;font-family:inherit;padding:11px 20px;cursor:pointer">Jetzt installieren</button></p>
+<ul><li><b>iPhone / iPad (Safari):</b> unten auf Teilen tippen, dann „Zum Home-Bildschirm“.</li>
+<li><b>Android (Chrome):</b> Menü mit den drei Punkten, dann „App installieren“.</li>
+<li><b>Mac / Windows (Chrome oder Edge):</b> oben rechts in der Adresszeile auf das Installieren-Symbol klicken oder den Knopf oben nutzen. Safari am Mac: Teilen, dann „Zum Dock hinzufügen“.</li></ul></div>
 <footer>Seasonal Layers · Instagram @seasonal_layers</footer>
 <button id="fab">💬 Fragen?</button>
 <div id="chat"><div id="ch"><span>Frag Seasonal Layers</span><button id="x">×</button></div><div id="msgs"></div><div id="sug"></div><form id="f"><input id="q" placeholder="Deine Frage …" autocomplete="off"><button>OK</button></form></div>
 <script>
 const D=[{"name": "Schichten-Stern", "season": "Weihnachten", "dir": "schichten-stern", "stl": "A_schichten-stern.stl", "mf": "A_schichten-stern.3mf"}, {"name": "Tannenbaum", "season": "Weihnachten", "dir": "tannenbaum", "stl": "C_tannenbaum.stl", "mf": "C_tannenbaum.3mf"}, {"name": "Geschenkanhänger", "season": "Weihnachten", "dir": "geschenkanhanger", "stl": "C_geschenkanhaenger.stl", "mf": "C_geschenkanhaenger.3mf"}, {"name": "Lebkuchenmann", "season": "Weihnachten", "dir": "lebkuchenmann", "stl": "A_lebkuchenmann.stl", "mf": "A_lebkuchenmann.3mf"}, {"name": "Weihnachtskugel", "season": "Weihnachten", "dir": "weihnachtskugel", "stl": "B_weihnachtskugel.stl", "mf": "B_weihnachtskugel.3mf"}, {"name": "Schneemann", "season": "Winter", "dir": "schneemann", "stl": "D_schneemann.stl", "mf": "D_schneemann.3mf"}, {"name": "Fäustling", "season": "Winter", "dir": "faustling", "stl": "E_faeustling.stl", "mf": "E_faeustling.3mf"}, {"name": "Glücksklee", "season": "Silvester", "dir": "glucksklee", "stl": "A_gluecksklee.stl", "mf": "A_gluecksklee.3mf"}, {"name": "Glücks-Hufeisen", "season": "Silvester", "dir": "glucks-hufeisen", "stl": "B_hufeisen.stl", "mf": "B_hufeisen.3mf"}, {"name": "Glücksschwein", "season": "Silvester", "dir": "glucksschwein", "stl": "C_gluecksschwein.stl", "mf": "C_gluecksschwein.3mf"}, {"name": "Schichten-Ei", "season": "Ostern", "dir": "schichten-ei", "stl": "A_schichten-ei.stl", "mf": "A_schichten-ei.3mf"}, {"name": "Osterhase", "season": "Ostern", "dir": "osterhase", "stl": "B_osterhase.stl", "mf": "B_osterhase.3mf"}, {"name": "Frühlingsblume", "season": "Ostern", "dir": "fruhlingsblume", "stl": "C_fruehlingsblume.stl", "mf": "C_fruehlingsblume.3mf"}];
-if(/Electron/.test(navigator.userAgent))document.getElementById('appinfo').style.display='none';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;const b=document.getElementById('inst');b.style.display='inline-block';b.onclick=()=>{dip.prompt();dip=null;b.style.display='none'}});
+if(matchMedia('(display-mode: standalone)').matches)document.getElementById('appinfo').style.display='none';
 const seasons=['Alle',...new Set(D.map(x=>x.season))];let cur='Alle';
 function draw(){const t=document.getElementById('t'),g=document.getElementById('g');
 t.innerHTML='';seasons.forEach(s=>{const b=document.createElement('button');b.textContent=s;if(s==cur)b.className='on';b.onclick=()=>{cur=s;draw()};t.appendChild(b)});
@@ -84,12 +86,11 @@ const QA=[
 [['drucker','kompatibel','creality','ender','prusa','anycubic','elegoo'],'Die Vorlagen sind für normale FDM-Drucker gemacht, besonders für Bambu Lab. Mit der STL-Datei gehen auch andere Marken.'],
 [['seasonal','projekt','account'],'Seasonal Layers ist ein Instagram-Account mit saisonalen Vorlagen für den 3D-Druck. Hier findest du alle Dateien an einem Ort.'],
 [['lizenz','verkaufen','weitergeben','teilen','nutzen','kommerziell'],'Die Vorlagen sind zum Selbstdrucken da. Bitte gib die Dateien nicht als deine eigenen aus. Für alles Weitere schreib uns auf Instagram.'],
-[['app','installieren','mac','windows','linux','download','herunterladen','laden'],'Unten auf der Seite steht „Als App installieren“ mit Anleitung für Mac, Windows und Linux. Jede Vorlage hat ihre eigenen Knöpfe STL und 3MF, die Datei landet in deinem Downloads-Ordner.'],
-[['beschadigt','warnung','sicher','blockiert','gatekeeper','smartscreen','geschutzt'],'Die App ist nicht von Apple oder Microsoft signiert, deshalb warnt dein Computer. Mac: Terminal öffnen, xattr -cr /Applications/Seasonal\\ Layers.app eingeben, Enter, dann öffnen. Windows: „Weitere Informationen“, dann „Trotzdem ausführen“.'],
+[['app','installieren','mac','windows','linux','iphone','android','download','herunterladen','laden'],'Unten auf der Seite steht „Als App auf dem Gerät installieren“, das geht gratis auf iPhone, Android, Mac, Windows und Linux. Jede Vorlage hat ihre eigenen Knöpfe STL und 3MF, die Datei landet in deinem Downloads-Ordner.'],
 [['daten','datenschutz','tracking','speichern','privat'],'Diese Seite speichert nichts über dich. Auch deine Fragen hier bleiben im Browser und werden nirgends hingeschickt.'],
 [['drucken','anleitung','hilfe','tipps','anfanger'],'So geht es: Datei laden, im Slicer öffnen, Filament einlegen, Slice, drucken. Für zwei Farben stellst du im Slicer einen Farbwechsel an einer Schicht ein. Mehr Tipps gibt es in den Videos auf @seasonal_layers.']
 ];
-const SUG=['Was ist der Unterschied zwischen STL und 3MF?','Welche Vorlagen gibt es?','Brauche ich zwei Farben?','Was kostet das?','Die App sagt „beschädigt“'];
+const SUG=['Was ist der Unterschied zwischen STL und 3MF?','Welche Vorlagen gibt es?','Brauche ich zwei Farben?','Was kostet das?','Wie installiere ich die App?'];
 const msgs=document.getElementById('msgs'),chat=document.getElementById('chat'),q=document.getElementById('q');
 function add(t,w){const d=document.createElement('div');d.className='m '+w;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
 function hit(word,toks){const w=norm(word);return toks.some(t=>t==w||(t.length>=4&&w.length>=4&&(w.startsWith(t.slice(0,5))||t.startsWith(w.slice(0,5)))))}
