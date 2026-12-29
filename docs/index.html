@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seasonal Layers – Alle Vorlagen</title>
+<style>
+:root{--bg:#0d241b;--card:#15382a;--card2:#1a4333;--gold:#e9c46a;--txt:#f4efe3;--mut:#a9bfb2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Avenir Next",system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+.hero{padding:40px 20px 22px;text-align:center;background:repeating-linear-gradient(0deg,#0d241b 0 7px,#0f2b20 7px 9px)}
+.logo{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;background:var(--gold);color:#12301f;display:grid;place-items:center;font:700 24px Georgia,serif;box-shadow:0 0 0 4px #12301f,0 0 0 6px var(--gold)}
+h1{margin:0;font:600 30px Georgia,serif;letter-spacing:.3px}
+.sub{margin:8px auto 0;max-width:420px;color:var(--mut);line-height:1.45}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:16px 12px 6px;position:sticky;top:0;background:linear-gradient(var(--bg) 80%,transparent);z-index:2}
+.tabs button{border:1px solid #2b5a45;border-radius:999px;padding:8px 16px;font:500 14px inherit;font-family:inherit;background:transparent;color:var(--txt);cursor:pointer}
+.tabs button.on{background:var(--gold);color:#16301f;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;padding:14px;max-width:940px;margin:auto}
+.c{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #21503c}
+.c img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;display:block}
+.c h3{margin:10px 12px 0;font:600 16px Georgia,serif}.c small{margin:2px 12px 0;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+.b{display:flex;gap:6px;padding:10px 12px 12px;margin-top:auto}
+.b button{flex:1;border:0;border-radius:10px;padding:10px 0;font:600 14px inherit;font-family:inherit;cursor:pointer;background:var(--gold);color:#16301f}
+.b button.o{background:var(--card2);color:var(--txt);border:1px solid #2f6650}
+.hint{text-align:center;color:var(--mut);font-size:13px;padding:6px 20px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px 110px}
+#fab{position:fixed;right:16px;bottom:16px;border:0;border-radius:999px;background:var(--gold);color:#16301f;padding:14px 20px;font:600 15px inherit;font-family:inherit;box-shadow:0 6px 20px #0008;cursor:pointer;z-index:5}
+#chat{position:fixed;right:12px;bottom:12px;width:min(380px,calc(100vw - 24px));height:min(540px,78vh);background:#102f23;border:1px solid #2f6650;border-radius:18px;display:none;flex-direction:column;box-shadow:0 12px 40px #000a;z-index:6;overflow:hidden}
+#chat.open{display:flex}
+#ch{padding:12px 14px;background:var(--card2);display:flex;justify-content:space-between;align-items:center;font:600 15px Georgia,serif}
+#ch button{background:none;border:0;color:var(--txt);font-size:20px;cursor:pointer}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 12px;border-radius:14px;line-height:1.4;font-size:14.5px;white-space:pre-wrap}
+.m.bot{background:var(--card);align-self:flex-start}.m.me{background:var(--gold);color:#16301f;align-self:flex-end}
+#sug{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+#sug button{border:1px solid #2f6650;background:transparent;color:var(--txt);border-radius:999px;padding:6px 11px;font-size:12.5px;font-family:inherit;cursor:pointer}
+#f{display:flex;gap:6px;padding:10px;border-top:1px solid #21503c}
+#q{flex:1;border-radius:10px;border:1px solid #2f6650;background:#0d241b;color:var(--txt);padding:10px;font:15px inherit;font-family:inherit}
+#f button{border:0;border-radius:10px;background:var(--gold);color:#16301f;padding:0 14px;font-weight:700;cursor:pointer}
+
+.all{display:block;width:max-content;margin:14px auto 0;background:var(--gold);color:#16301f;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px}
+.b a{flex:1;text-align:center;border-radius:10px;padding:10px 0;font:600 14px inherit;font-family:inherit;text-decoration:none;background:var(--gold);color:#16301f}
+.b a.o{background:var(--card2);color:var(--txt);border:1px solid #2f6650}
+.app{max-width:640px;margin:10px auto;padding:16px 20px;background:var(--card);border-radius:16px;border:1px solid #21503c}
+.app h2{margin:0 0 8px;font:600 18px Georgia,serif}.app p,.app li{color:var(--mut);line-height:1.5;font-size:14px}
+.app a{color:var(--gold)}
+</style></head><body>
+<div class="hero"><div class="logo">SL</div><h1>Seasonal Layers</h1><p class="sub">Alle Vorlagen an einem Ort. Gratis laden, drucken, fertig. STL für jeden Drucker, 3MF für Bambu Studio.</p>
+</div>
+<div class="tabs" id="t"></div><div class="grid" id="g"></div>
+<div class="app" id="appinfo"><h2>Als App installieren</h2>
+<p>Lade die App einmal und du hast alle Vorlagen auch ohne Internet.</p>
+<p><a href="https://github.com/AIJARVIS-byte/seasonal-layers-vorlagen/releases/latest" target="_blank" rel="noopener">Zur Download-Seite für Mac und Windows</a></p>
+<ol><li><b>Mac:</b> Datei „Seasonal-Layers-Mac…dmg“ öffnen, die App in „Programme“ ziehen. Beim ersten Start: Rechtsklick auf die App, „Öffnen“, noch einmal „Öffnen“.</li>
+<li><b>Windows:</b> „Seasonal-Layers-Windows.exe“ starten. Falls „Der Computer wurde geschützt“ erscheint: „Weitere Informationen“, dann „Trotzdem ausführen“.</li></ol></div>
+<footer>Seasonal Layers · Instagram @seasonal_layers</footer>
+<button id="fab">💬 Fragen?</button>
+<div id="chat"><div id="ch"><span>Frag Seasonal Layers</span><button id="x">×</button></div><div id="msgs"></div><div id="sug"></div><form id="f"><input id="q" placeholder="Deine Frage …" autocomplete="off"><button>OK</button></form></div>
+<script>
+const D=[{"name": "Schichten-Stern", "season": "Weihnachten", "dir": "schichten-stern", "stl": "A_schichten-stern.stl", "mf": "A_schichten-stern.3mf"}, {"name": "Tannenbaum", "season": "Weihnachten", "dir": "tannenbaum", "stl": "C_tannenbaum.stl", "mf": "C_tannenbaum.3mf"}, {"name": "Geschenkanhänger", "season": "Weihnachten", "dir": "geschenkanhanger", "stl": "C_geschenkanhaenger.stl", "mf": "C_geschenkanhaenger.3mf"}, {"name": "Lebkuchenmann", "season": "Weihnachten", "dir": "lebkuchenmann", "stl": "A_lebkuchenmann.stl", "mf": "A_lebkuchenmann.3mf"}, {"name": "Weihnachtskugel", "season": "Weihnachten", "dir": "weihnachtskugel", "stl": "B_weihnachtskugel.stl", "mf": "B_weihnachtskugel.3mf"}, {"name": "Schneemann", "season": "Winter", "dir": "schneemann", "stl": "D_schneemann.stl", "mf": "D_schneemann.3mf"}, {"name": "Fäustling", "season": "Winter", "dir": "faustling", "stl": "E_faeustling.stl", "mf": "E_faeustling.3mf"}, {"name": "Glücksklee", "season": "Silvester", "dir": "glucksklee", "stl": "A_gluecksklee.stl", "mf": "A_gluecksklee.3mf"}, {"name": "Glücks-Hufeisen", "season": "Silvester", "dir": "glucks-hufeisen", "stl": "B_hufeisen.stl", "mf": "B_hufeisen.3mf"}, {"name": "Glücksschwein", "season": "Silvester", "dir": "glucksschwein", "stl": "C_gluecksschwein.stl", "mf": "C_gluecksschwein.3mf"}, {"name": "Schichten-Ei", "season": "Ostern", "dir": "schichten-ei", "stl": "A_schichten-ei.stl", "mf": "A_schichten-ei.3mf"}, {"name": "Osterhase", "season": "Ostern", "dir": "osterhase", "stl": "B_osterhase.stl", "mf": "B_osterhase.3mf"}, {"name": "Frühlingsblume", "season": "Ostern", "dir": "fruhlingsblume", "stl": "C_fruehlingsblume.stl", "mf": "C_fruehlingsblume.3mf"}];
+if(/Electron/.test(navigator.userAgent))document.getElementById('appinfo').style.display='none';
+const seasons=['Alle',...new Set(D.map(x=>x.season))];let cur='Alle';
+function draw(){const t=document.getElementById('t'),g=document.getElementById('g');
+t.innerHTML='';seasons.forEach(s=>{const b=document.createElement('button');b.textContent=s;if(s==cur)b.className='on';b.onclick=()=>{cur=s;draw()};t.appendChild(b)});
+g.innerHTML='';D.forEach(x=>{if(cur!='Alle'&&x.season!=cur)return;
+const c=document.createElement('div');c.className='c';
+const im=document.createElement('img');im.src='vorlagen/'+x.dir+'/bild.png';im.alt=x.name;
+const h=document.createElement('h3');h.textContent=x.name;const s=document.createElement('small');s.textContent=x.season;
+const b=document.createElement('div');b.className='b';
+const a1=document.createElement('a');a1.textContent='STL';a1.href='vorlagen/'+x.dir+'/'+x.stl;a1.download=x.stl;
+const a2=document.createElement('a');a2.className='o';a2.textContent='3MF';a2.href='vorlagen/'+x.dir+'/'+x.mf;a2.download=x.mf;
+b.append(a1,a2);c.append(im,h,s,b);g.appendChild(c)})}
+draw();
+/* Helfer: feste Fragen und Antworten, kein Online-Dienst */
+const names=D.map(x=>x.name).join(', ');
+const QA=[
+[['stl','3mf','datei','format','unterschied'],'STL passt für jeden Drucker und jede Slicer-Software. 3MF ist für Bambu Studio gedacht und bringt die Schichten schon mit. Wenn du unsicher bist, nimm 3MF mit Bambu Studio, sonst STL.'],
+[['bambu','studio','öffnen','laden','importieren'],'Bambu Studio öffnen, Datei auf das Fenster ziehen, fertig. Bei der 3MF-Datei sind die Schichten schon vorbereitet. Danach auf „Slice“ und drucken.'],
+[['farbe','farben','zweifarbig','einfarbig','filament','wechsel'],'Jede Vorlage geht einfarbig oder zweifarbig. Zweifarbig heißt: An einer bestimmten Schicht wechselst du die Filamentfarbe. Auf den Vorschaubildern siehst du beides.'],
+[['material','pla','petg','tpu'],'PLA ist für den Einstieg am einfachsten und passt für alle Vorlagen hier.'],
+[['kosten','preis','gratis','kostenlos','bezahlen','geld'],'Alle Vorlagen hier sind gratis.'],
+[['vorlagen','welche','liste','gibt','anzahl','motive'],'Aktuell gibt es '+D.length+' Vorlagen: '+names+'.'],
+[['weihnachten','winter','silvester','ostern','saison'],'Die Vorlagen sind nach Anlass sortiert: Weihnachten, Winter, Silvester und Ostern. Oben kannst du den Anlass auswählen.'],
+[['neu','neue','bald','kommt','nächste'],'Neue Vorlagen kommen passend zur Jahreszeit. Auf Instagram unter @seasonal_layers siehst du sie zuerst.'],
+[['instagram','folgen','reel','video'],'Auf Instagram unter @seasonal_layers gibt es Videos zu jeder Vorlage und Tipps zum Drucken.'],
+[['schicht','schichten','layer','linien'],'Seasonal Layers heißt: Motive, die aus mehreren Schichten bestehen. Beim Drucken entstehen dadurch sichtbare Linien und eine schöne Kante.'],
+[['drucker','welcher','kompatibel'],'Die Vorlagen sind für normale FDM-Drucker gemacht, besonders für Bambu Lab. Mit der STL-Datei gehen auch andere Marken.'],
+[['wer','was ist','seasonal'],'Seasonal Layers ist ein Instagram-Account mit saisonalen Vorlagen für den 3D-Druck. Hier findest du alle Dateien an einem Ort.'],
+[['lizenz','verkaufen','nutzen','weitergeben'],'Zum Selbstdrucken sind sie da. Bitte gib die Dateien nicht als deine eigenen aus. Bei Fragen zur weiteren Nutzung schreib uns auf Instagram.']
+];
+const SUG=['Was ist der Unterschied zwischen STL und 3MF?','Welche Vorlagen gibt es?','Brauche ich zwei Farben?','Was kostet das?'];
+const msgs=document.getElementById('msgs'),chat=document.getElementById('chat'),q=document.getElementById('q');
+function add(t,w){const d=document.createElement('div');d.className='m '+w;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function ans(s){s=s.toLowerCase();let best=null,sc=0;QA.forEach(([k,a])=>{const n=k.filter(w=>s.includes(w)).length;if(n>sc){sc=n;best=a}});return best||'Dazu habe ich keine Antwort parat. Schreib uns auf Instagram unter @seasonal_layers, wir helfen dir gern.'}
+function ask(t){if(!t.trim())return;add(t,'me');add(ans(t),'bot')}
+document.getElementById('fab').onclick=()=>{chat.classList.add('open');if(!msgs.children.length)add('Hallo! Ich beantworte Fragen zu den Vorlagen und zum Drucken.','bot');q.focus()};
+document.getElementById('x').onclick=()=>chat.classList.remove('open');
+document.getElementById('f').onsubmit=e=>{e.preventDefault();ask(q.value);q.value=''};
+SUG.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>ask(s);document.getElementById('sug').appendChild(b)});
+</script></body></html>
