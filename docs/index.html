@@ -67,27 +67,37 @@ const a1=document.createElement('a');a1.textContent='STL';a1.href='vorlagen/'+x.
 const a2=document.createElement('a');a2.className='o';a2.textContent='3MF';a2.href='vorlagen/'+x.dir+'/'+x.mf;a2.download=x.mf;
 b.append(a1,a2);c.append(im,h,s,b);g.appendChild(c)})}
 draw();
-/* Helfer: feste Fragen und Antworten, kein Online-Dienst */
+/* Helfer: feste Antworten mit flexibler Suche. Läuft nur im Browser, es werden keine Eingaben gesendet. */
+const norm=s=>s.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/[^a-z0-9 ]/g,' ');
 const names=D.map(x=>x.name).join(', ');
 const QA=[
-[['stl','3mf','datei','format','unterschied'],'STL passt für jeden Drucker und jede Slicer-Software. 3MF ist für Bambu Studio gedacht und bringt die Schichten schon mit. Wenn du unsicher bist, nimm 3MF mit Bambu Studio, sonst STL.'],
-[['bambu','studio','öffnen','laden','importieren'],'Bambu Studio öffnen, Datei auf das Fenster ziehen, fertig. Bei der 3MF-Datei sind die Schichten schon vorbereitet. Danach auf „Slice“ und drucken.'],
-[['farbe','farben','zweifarbig','einfarbig','filament','wechsel'],'Jede Vorlage geht einfarbig oder zweifarbig. Zweifarbig heißt: An einer bestimmten Schicht wechselst du die Filamentfarbe. Auf den Vorschaubildern siehst du beides.'],
-[['material','pla','petg','tpu'],'PLA ist für den Einstieg am einfachsten und passt für alle Vorlagen hier.'],
-[['kosten','preis','gratis','kostenlos','bezahlen','geld'],'Alle Vorlagen hier sind gratis.'],
-[['vorlagen','welche','liste','gibt','anzahl','motive'],'Aktuell gibt es '+D.length+' Vorlagen: '+names+'.'],
-[['weihnachten','winter','silvester','ostern','saison'],'Die Vorlagen sind nach Anlass sortiert: Weihnachten, Winter, Silvester und Ostern. Oben kannst du den Anlass auswählen.'],
-[['neu','neue','bald','kommt','nächste'],'Neue Vorlagen kommen passend zur Jahreszeit. Auf Instagram unter @seasonal_layers siehst du sie zuerst.'],
-[['instagram','folgen','reel','video'],'Auf Instagram unter @seasonal_layers gibt es Videos zu jeder Vorlage und Tipps zum Drucken.'],
-[['schicht','schichten','layer','linien'],'Seasonal Layers heißt: Motive, die aus mehreren Schichten bestehen. Beim Drucken entstehen dadurch sichtbare Linien und eine schöne Kante.'],
-[['drucker','welcher','kompatibel'],'Die Vorlagen sind für normale FDM-Drucker gemacht, besonders für Bambu Lab. Mit der STL-Datei gehen auch andere Marken.'],
-[['wer','was ist','seasonal'],'Seasonal Layers ist ein Instagram-Account mit saisonalen Vorlagen für den 3D-Druck. Hier findest du alle Dateien an einem Ort.'],
-[['lizenz','verkaufen','nutzen','weitergeben'],'Zum Selbstdrucken sind sie da. Bitte gib die Dateien nicht als deine eigenen aus. Bei Fragen zur weiteren Nutzung schreib uns auf Instagram.']
+[['stl','3mf','datei','format','unterschied','dateien'],'STL passt für jeden Drucker und jede Slicer-Software. 3MF ist für Bambu Studio gedacht und bringt die Schichten schon mit. Wenn du unsicher bist: Bambu Studio nimmst du 3MF, bei allem anderen STL.'],
+[['bambu','studio','offnen','importieren','slicer','orca','prusa','cura'],'Slicer öffnen, die Datei auf das Fenster ziehen, fertig. Bambu Studio, OrcaSlicer, PrusaSlicer und Cura nehmen STL. Dann auf „Slice“ und drucken.'],
+[['farbe','farben','zweifarbig','einfarbig','filament','wechsel','farbwechsel','mehrfarbig'],'Jede Vorlage geht einfarbig oder zweifarbig. Zweifarbig heißt: Ab einer bestimmten Schicht wechselst du die Farbe. In Bambu Studio klickst du dafür am Schichtregler rechts auf das Plus bei der gewünschten Schicht. Ein AMS brauchst du dafür nicht, du kannst das Filament auch von Hand wechseln. Auf den Vorschaubildern siehst du beide Varianten.'],
+[['material','pla','petg','tpu','abs'],'PLA ist für den Einstieg am einfachsten und passt für diese Vorlagen. Die Temperatur steht auf der Filament-Spule.'],
+[['kosten','preis','gratis','kostenlos','bezahlen','geld','kaufen','euro'],'Alle Vorlagen hier sind gratis.'],
+[['vorlagen','liste','gibt','anzahl','motive','uberblick'],'Aktuell gibt es '+D.length+' Vorlagen: '+names+'.'],
+[['weihnachten','winter','silvester','ostern','saison','jahreszeit'],'Die Vorlagen sind nach Anlass sortiert: Weihnachten, Winter, Silvester und Ostern. Oben wählst du den Anlass aus.'],
+[['neu','neue','bald','kommt','nachste','geplant','zukunft'],'Neue Vorlagen kommen passend zur Jahreszeit. Auf Instagram unter @seasonal_layers siehst du sie zuerst.'],
+[['instagram','folgen','reel','video','kontakt','schreiben','melden'],'Auf Instagram unter @seasonal_layers gibt es Videos zu jeder Vorlage. Dort kannst du uns auch schreiben.'],
+[['schicht','schichten','layer','linien'],'Seasonal Layers heißt: Motive, die aus mehreren Schichten bestehen. Beim Drucken entstehen sichtbare Linien und eine schöne Kante.'],
+[['drucker','welcher','kompatibel','creality','ender','prusa','anycubic','elegoo'],'Die Vorlagen sind für normale FDM-Drucker gemacht, besonders für Bambu Lab. Mit der STL-Datei gehen auch andere Marken.'],
+[['seasonal','projekt','account'],'Seasonal Layers ist ein Instagram-Account mit saisonalen Vorlagen für den 3D-Druck. Hier findest du alle Dateien an einem Ort.'],
+[['lizenz','verkaufen','weitergeben','teilen','nutzen','kommerziell'],'Die Vorlagen sind zum Selbstdrucken da. Bitte gib die Dateien nicht als deine eigenen aus. Für alles Weitere schreib uns auf Instagram.'],
+[['app','installieren','mac','windows','linux','download','herunterladen','laden'],'Unten auf der Seite steht „Als App installieren“ mit Anleitung für Mac, Windows und Linux. Jede Vorlage hat ihre eigenen Knöpfe STL und 3MF, die Datei landet in deinem Downloads-Ordner.'],
+[['beschadigt','warnung','sicher','blockiert','gatekeeper','smartscreen','geschutzt'],'Die App ist nicht von Apple oder Microsoft signiert, deshalb warnt dein Computer. Mac: Terminal öffnen, xattr -cr /Applications/Seasonal\\ Layers.app eingeben, Enter, dann öffnen. Windows: „Weitere Informationen“, dann „Trotzdem ausführen“.'],
+[['daten','datenschutz','tracking','speichern','privat'],'Diese Seite speichert nichts über dich. Auch deine Fragen hier bleiben im Browser und werden nirgends hingeschickt.'],
+[['drucken','anleitung','hilfe','tipps','anfanger'],'So geht es: Datei laden, im Slicer öffnen, Filament einlegen, Slice, drucken. Für zwei Farben stellst du im Slicer einen Farbwechsel an einer Schicht ein. Mehr Tipps gibt es in den Videos auf @seasonal_layers.']
 ];
-const SUG=['Was ist der Unterschied zwischen STL und 3MF?','Welche Vorlagen gibt es?','Brauche ich zwei Farben?','Was kostet das?'];
+const SUG=['Was ist der Unterschied zwischen STL und 3MF?','Welche Vorlagen gibt es?','Brauche ich zwei Farben?','Was kostet das?','Die App sagt „beschädigt“'];
 const msgs=document.getElementById('msgs'),chat=document.getElementById('chat'),q=document.getElementById('q');
 function add(t,w){const d=document.createElement('div');d.className='m '+w;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
-function ans(s){s=s.toLowerCase();let best=null,sc=0;QA.forEach(([k,a])=>{const n=k.filter(w=>s.includes(w)).length;if(n>sc){sc=n;best=a}});return best||'Dazu habe ich keine Antwort parat. Schreib uns auf Instagram unter @seasonal_layers, wir helfen dir gern.'}
+function hit(word,toks){const w=norm(word);return toks.some(t=>t==w||(t.length>=4&&w.length>=4&&(w.startsWith(t.slice(0,5))||t.startsWith(w.slice(0,5)))))}
+function ans(s){const toks=norm(s).split(/\s+/).filter(Boolean);
+ const tpl=D.find(x=>{const n=norm(x.name).split(' ').filter(w=>w.length>3);return n.some(w=>toks.some(t=>t.length>=4&&(t.startsWith(w.slice(0,5))||w.startsWith(t.slice(0,5)))))});
+ if(tpl)return '„'+tpl.name+'“ gehört zu '+tpl.season+'. Du findest sie in der Liste oben, dort laden die Knöpfe STL und 3MF die Datei in deinen Downloads-Ordner. Sie geht einfarbig und zweifarbig.';
+ let best=null,sc=0;QA.forEach(([k,a])=>{const n=k.filter(w=>hit(w,toks)).reduce((s,w)=>s+w.length,0);if(n>sc){sc=n;best=a}});
+ return best||'Das weiß ich leider nicht. Schreib uns auf Instagram unter @seasonal_layers, wir helfen dir gern.'}
 function ask(t){if(!t.trim())return;add(t,'me');add(ans(t),'bot')}
 document.getElementById('fab').onclick=()=>{chat.classList.add('open');if(!msgs.children.length)add('Hallo! Ich beantworte Fragen zu den Vorlagen und zum Drucken.','bot');q.focus()};
 document.getElementById('x').onclick=()=>chat.classList.remove('open');
