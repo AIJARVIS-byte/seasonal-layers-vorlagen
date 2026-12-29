@@ -7,4 +7,6 @@ Alle Vorlagen für den 3D-Druck an einem Ort. Gratis laden, STL für jeden Druck
 - **Mac:** `.dmg` öffnen, App in „Programme“ ziehen. Beim ersten Start Rechtsklick auf die App, „Öffnen“, dann noch einmal „Öffnen“.
 - **Windows:** `Seasonal-Layers-Windows.exe` starten. Erscheint „Der Computer wurde geschützt“: „Weitere Informationen“, dann „Trotzdem ausführen“.
 
+- **Linux:** `Seasonal-Layers-Linux.AppImage` laden, ausführbar machen (`chmod +x`) und starten.
+
 Instagram: @seasonal_layers
